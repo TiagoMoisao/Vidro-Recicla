@@ -1,0 +1,77 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-lg p-5" id="fatura-impressao">
+        <div class="row mb-4">
+            <div class="col-sm-6">
+                <h2 class="text-primary">♻️ VidroRecicla</h2>
+                <div>Escola Profissional Bento de Jesus Caraça</div>
+                <div>Rua Vítor Cordon, Lisboa</div>
+                <div>Email: geral@epbjc.pt</div>
+            </div>
+            <div class="col-sm-6 text-end">
+                <h3 class="text-uppercase">Fatura</h3>
+                <div class="fw-bold">Nº #00{{ encomenda.id }}</div>
+                <div>Data: {{ encomenda.data }}</div>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="row mb-4">
+            <div class="col-sm-6">
+                <h6 class="text-muted">Faturado a:</h6>
+                <div class="fw-bold fs-5">{{ encomenda.cliente.nome }}</div>
+                <div>NIF: {{ encomenda.cliente.nif }}</div>
+            </div>
+        </div>
+
+        <table class="table table-striped">
+            <thead class="table-dark">
+                <tr>
+                    <th>Descrição do Vidro</th>
+                    <th class="text-center">Quantidade (kg)</th>
+                    <th class="text-end">Preço Unit.</th>
+                    <th class="text-end">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in encomenda.itens %}
+                <tr>
+                    <td>Vidro {{ item.lote.tipo.nome }} (Origem: {{ item.lote.ponto.nome }})</td>
+                    <td class="text-center">{{ item.peso }}</td>
+                    <td class="text-end">{{ "%.2f"|format(item.preco_unitario) }}€</td>
+                    <td class="text-end">{{ "%.2f"|format(item.total_linha) }}€</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="row justify-content-end">
+            <div class="col-sm-4">
+                <table class="table table-borderless">
+                    <tr class="border-top">
+                        <th class="fs-5">Total Final:</th>
+                        <th class="text-end fs-4 text-success">{{ "%.2f"|format(encomenda.valor_total) }}€</th>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="mt-5 text-center text-muted border-top pt-3">
+            <p>Obrigado pela sua preferência na economia circular!</p>
+            <button class="btn btn-outline-secondary d-print-none" onclick="window.print()">
+                🖨️ Imprimir Fatura
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+    @media print {
+        .navbar, .d-print-none, .btn { display: none !important; }
+        .card { border: none !important; box-shadow: none !important; }
+        body { background: white; }
+    }
+</style>
+{% endblock %}

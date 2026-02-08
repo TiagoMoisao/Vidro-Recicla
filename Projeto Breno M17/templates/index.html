@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h5 class="card-title mb-0">Localização dos Pontos de Recolha (Lisboa)</h5>
+            </div>
+            <div class="card-body p-0">
+                <div id="map" style="height: 450px; width: 100%;"></div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card shadow-sm mb-3">
+            <div class="card-body text-center">
+                <h6 class="text-muted">Lotes em Stock</h6>
+                <h2 class="display-4 text-primary">{{ total_lotes }}</h2>
+                <a href="/novo_lote" class="btn btn-success w-100">Registar Nova Recolha</a>
+            </div>
+        </div>
+        
+        <div class="list-group shadow-sm">
+            <label class="list-group-item list-group-item-secondary fw-bold">Pontos Ativos</label>
+            {% for p in pontos_mapa %}
+            <div class="list-group-item">
+                <h6 class="mb-1">{{ p.nome }}</h6>
+                <small class="text-muted">{{ p.morada }}</small>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    var map = L.map('map').setView([38.7100, -9.1410], 15);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    {% for p in pontos_mapa %}
+        L.marker([{{ p.latitude }}, {{ p.longitude }}])
+            .addTo(map)
+            .bindPopup("<div class='text-center'><b>{{ p.nome }}</b><br><small>{{ p.morada }}</small></div>");
+    {% endfor %}
+</script>
+{% endblock %}

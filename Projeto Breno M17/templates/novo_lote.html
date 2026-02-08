@@ -1,0 +1,37 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">Entrada de Vidro</h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label class="form-label">Ponto de Origem</label>
+                        <select name="ponto_id" class="form-select">
+                            {% for p in pontos %}
+                            <option value="{{ p.id }}">{{ p.nome }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tipo de Vidro</label>
+                        <select name="tipo_id" class="form-select">
+                            {% for t in tipos %}
+                            <option value="{{ t.id }}">{{ t.nome }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Peso (kg)</label>
+                        <input type="number" name="peso" class="form-control" placeholder="0.00" step="0.1">
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">Confirmar Receção</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

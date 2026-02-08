@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>📦 Gestão de Inventário (Lotes)</h2>
+        <a href="/novo_lote" class="btn btn-success">+ Entrada de Vidro</a>
+    </div>
+
+    <div class="card shadow">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Material</th>
+                        <th>Origem</th>
+                        <th>Peso Atual (kg)</th>
+                        <th>Estado</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for l in lotes %}
+                    <tr>
+                        <form action="/editar_lote/{{ l.id }}" method="POST">
+                            <td>#{{ l.id }}</td>
+                            <td><span class="badge bg-secondary">{{ l.tipo.nome }}</span></td>
+                            <td>{{ l.ponto.nome }}</td>
+                            <td>
+                                <input type="number" name="peso" step="0.1" class="form-control form-control-sm" value="{{ l.peso_kg }}" style="width: 100px;">
+                            </td>
+                            <td>
+                                <select name="estado" class="form-select form-select-sm">
+                                    <option value="Em Stock" {% if l.estado == 'Em Stock' %}selected{% endif %}>Em Stock</option>
+                                    <option value="Vendido" {% if l.estado == 'Vendido' %}selected{% endif %}>Vendido</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button type="submit" class="btn btn-sm btn-primary">Atualizar</button>
+                            </td>
+                        </form>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

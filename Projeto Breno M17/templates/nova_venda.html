@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+{% block content %}
+
+<div class="modal fade" id="modalNovoCliente" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title">Registar Novo Cliente</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form action="/criar_cliente_rapido" method="POST">
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label>Nome do Cliente / Empresa</label>
+                        <input type="text" name="novo_nome" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label>NIF</label>
+                        <input type="text" name="novo_nif" class="form-control" value="999999990" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="submit" class="btn btn-success">Salvar Cliente</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">🛒 Iniciar Encomenda</h4>
+                </div>
+                <div class="card-body p-4">
+
+                    <form method="POST" action="/nova_venda">
+
+                        {% if session['role'] == 'admin' %}
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Escolher Cliente:</label>
+                            <div class="input-group">
+                                <select name="cliente_id" class="form-select" required>
+                                    <option value="" disabled selected>-- Selecione --</option>
+                                    {% for c in clientes %}
+                                    <option value="{{ c.id }}">
+                                        {{ c.nome }} ({{ c.empresa }})
+                                    </option>
+                                    {% endfor %}
+                                </select>
+                                <button type="button" class="btn btn-success" data-bs-toggle="modal"
+                                    data-bs-target="#modalNovoCliente">
+                                    + Novo Cliente
+                                </button>
+                            </div>
+                        </div>
+
+
+                        {% else %}
+                        <div class="mb-4">
+                            <label class="form-label fw-bold text-muted">Cliente / Comprador:</label>
+                            <input type="text" class="form-control bg-light fs-5 fw-bold"
+                                value="{{ cliente_logado.nome }} ({{ cliente_logado.empresa }})" readonly>
+                        </div>
+                        {% endif %}
+
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Stock Disponível:</label>
+                            <div class="list-group">
+                                {% for s in stock %}
+                                <div class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>{{ s.nome }} ({{ s.cor }})</span>
+                                    <span class="badge bg-secondary rounded-pill">
+                                        {{ "%.1f"|format(s.total) if s.total else 0 }} kg
+                                    </span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                Iniciar Venda
+                            </button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
